@@ -71,6 +71,9 @@
 
 .tools__logo {
   width: 1.75rem;
+  padding: 2px;
+  border-radius: 6px;
+  background: var(--color-logo-plate);
 }
 
 .tools__logo .image {

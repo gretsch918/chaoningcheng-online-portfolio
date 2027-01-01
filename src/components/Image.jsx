@@ -13,7 +13,11 @@ export default function Image({ src, alt, ratio, eager = false, fit = "contain",
   const aspectRatio = ratio ?? (width && height ? `${width} / ${height}` : "4 / 3");
 
   return (
-    <span className={`image image--${fit} ${className}`} style={{ aspectRatio }}>
+    <span
+      className={`image image--${fit} ${className}`}
+      // Images shown at their own shape never grow past their real width (no blurry upscaling).
+      style={{ aspectRatio, maxWidth: !ratio && width ? `${width}px` : undefined }}
+    >
       {failed || !src ? (
         <span
           className="image__placeholder"
