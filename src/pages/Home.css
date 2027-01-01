@@ -25,10 +25,15 @@
   width: min(100%, 16rem);
 }
 
+/* Square crop from the top of the photo: head and shoulders. */
+.intro__portrait img {
+  object-position: top;
+}
+
 @media (min-width: 50rem) {
   .intro {
     grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem);
-    align-items: end;
+    align-items: start;
     column-gap: var(--space-16);
   }
   .intro__portrait {

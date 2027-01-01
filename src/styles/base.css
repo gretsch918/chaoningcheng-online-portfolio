@@ -165,6 +165,14 @@ main:focus {
   opacity: var(--state-pressed);
 }
 
+/* White button (main "Get in touch" CTAs). The teal border keeps its
+   edge visible on the light paper background. */
+.button--light {
+  border-color: var(--color-on-button-light);
+  background: var(--color-button-light);
+  color: var(--color-on-button-light);
+}
+
 .button--quiet {
   background: transparent;
   color: var(--color-accent);

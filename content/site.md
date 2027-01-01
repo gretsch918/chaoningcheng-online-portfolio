@@ -55,6 +55,9 @@ Links: LinkedIn, email address
 | TODO: name this tool | /images/tools/tool-unknown-2.png |
 | TODO: name this tool | /images/tools/tool-unknown-3.png |
 | ChatGPT | /images/tools/chatgpt.png |
+| Claude | /images/tools/claude.svg |
+| GitHub | /images/tools/github.svg |
+| VS Code | /images/tools/vscode.svg |
 
 <!-- TODO: three logos had no alt text on the old site, so their names are unknown. Consider adding Figma, Claude, Claude Code, Cursor, Figma Make. -->
 <!-- The old ChatGPT item carried the stray description "Build software products, using only a chat interface." — looks like template leftover; dropped. -->

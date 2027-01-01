@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="site-footer__pitch">
           <p className="site-footer__heading">{site.footer.heading}</p>
           <p className="site-footer__sub">{site.footer.subheading}</p>
-          <a className="button" href={mailto(site)}>{site.footer.button}</a>
+          <a className="button button--light" href={mailto(site)}>{site.footer.button}</a>
         </div>
         <ul className="site-footer__links">
           <li><a href={site.linkedin} rel="noopener noreferrer">LinkedIn</a></li>

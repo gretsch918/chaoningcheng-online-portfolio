@@ -50,7 +50,7 @@ export default function About() {
           <div className="about-prose">
             <Blocks tokens={about.intro.body} />
           </div>
-          <a className="button" href={mailto(site)}>{about.intro.button}</a>
+          <a className="button button--light" href={mailto(site)}>{about.intro.button}</a>
         </div>
       </section>
 

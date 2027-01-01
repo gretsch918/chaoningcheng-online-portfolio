@@ -5,8 +5,6 @@ social_image: /images/social/og-about.jpeg
 photos:
   - src: /images/about/photo-1.png
     alt: Portrait of Chao-Ning Cheng
-  - src: /images/about/photo-2.png
-    alt: "TODO: describe this photo"
 life_photos:
   - src: /images/about/life-1.jpg
     alt: "TODO: describe this photo (old alt: Photos of Cheng's life)"

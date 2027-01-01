@@ -53,6 +53,11 @@
   grid-row: 1;
 }
 
+/* Only one photo: let it fill the column. */
+.about-intro__photo--main:only-child {
+  grid-column: 1 / -1;
+}
+
 .about-intro__photo--second {
   grid-column: 4 / span 3;
   grid-row: 1;
@@ -145,7 +150,7 @@
 @media (min-width: 50rem) {
   .about-offline {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: end;
+    align-items: start;
   }
   .about-now {
     grid-column: 1 / -1;

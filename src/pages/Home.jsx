@@ -15,10 +15,10 @@ function Intro() {
         <div className="intro__body">
           <Blocks tokens={home.intro} />
         </div>
-        <a className="button" href={mailto(site)}>{home.button}</a>
+        <a className="button button--light" href={mailto(site)}>{home.button}</a>
       </div>
       <div className="intro__portrait">
-        <Image src={home.profile_image} alt={home.profile_image_alt} eager />
+        <Image src={home.profile_image} alt={home.profile_image_alt} ratio="1 / 1" fit="cover" eager />
       </div>
     </section>
   );
@@ -56,7 +56,7 @@ function WorkIndex() {
 
   return (
     <section id="case-study" className="work container" aria-labelledby="work-title">
-      <h2 id="work-title" className="section-title">Selected work</h2>
+      <h2 id="work-title" className="section-title">Work</h2>
       <ol className="work__list">
         {studies.map((study, i) => {
           const live = study.route && study.status !== "coming-soon";
