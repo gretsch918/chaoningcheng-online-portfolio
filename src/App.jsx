@@ -1,68 +1,28 @@
-// Scaffold only: proves routing and the content pipeline work.
-// Real layout and pages come after the design direction is agreed.
-import { Routes, Route, Link, useParams } from "react-router";
-import content from "virtual:content";
+import { Routes, Route, Link } from "react-router";
+import Layout from "./components/Layout.jsx";
+import Home from "./pages/Home.jsx";
 
-function Home() {
-  const cards = Object.values(content.caseStudies).map((c) => c.data);
+// Placeholder until the About, case study and 404 pages are built.
+function Placeholder({ title }) {
   return (
-    <>
-      <h1>{content.site.data.name}</h1>
-      <p>Scaffold is running. Content loaded from /content:</p>
-      <ul>
-        {cards.map((c) => (
-          <li key={c.slug}>
-            {c.route ? <Link to={c.route}>{c.card_title}</Link> : c.card_title}
-            {c.status === "coming-soon" && " (coming soon)"}
-          </li>
-        ))}
-      </ul>
-      <p><Link to="/about">About</Link></p>
-    </>
-  );
-}
-
-function CaseStudy() {
-  const { slug } = useParams();
-  const study = content.caseStudies[slug];
-  if (!study || !study.data.route) return <NotFound />;
-  return (
-    <>
-      <h1>{study.data.title}</h1>
-      <p>{study.tokens.length} Markdown blocks parsed.</p>
-      <p><Link to="/">Back home</Link></p>
-    </>
-  );
-}
-
-function About() {
-  return (
-    <>
-      <h1>About</h1>
-      <p>{content.about.tokens.length} Markdown blocks parsed.</p>
-      <p><Link to="/">Back home</Link></p>
-    </>
-  );
-}
-
-function NotFound() {
-  return (
-    <>
-      <h1>Page not found</h1>
-      <p><Link to="/">Back home</Link></p>
-    </>
+    <div className="container" style={{ paddingBlock: "var(--space-16)" }}>
+      <h1 style={{ fontSize: "var(--text-headline-l)" }}>{title}</h1>
+      <p style={{ marginTop: "var(--space-4)" }}>
+        Coming next. <Link to="/">Back to the work</Link>
+      </p>
+    </div>
   );
 }
 
 export default function App() {
   return (
-    <main>
+    <Layout>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/project/:slug" element={<CaseStudy />} />
-        <Route path="*" element={<NotFound />} />
+        <Route path="/about" element={<Placeholder title="About" />} />
+        <Route path="/project/:slug" element={<Placeholder title="Case study" />} />
+        <Route path="*" element={<Placeholder title="Page not found" />} />
       </Routes>
-    </main>
+    </Layout>
   );
 }

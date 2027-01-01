@@ -1,18 +1,97 @@
-/* Design tokens. Placeholder until the design direction is agreed.
-   To swap the body font, change --font-sans (and the Google Fonts link in index.html). */
+/* ==========================================================================
+   Design tokens — the one place to change how the site looks.
+   Direction: "editorial notebook". Warm paper, ink, one teal accent.
+   Built on Material Design 3 principles (type scale, 4px grid, state layers,
+   48px targets) but expressed as our own custom properties.
+   ========================================================================== */
+
 :root {
-  --font-serif: "Lustria", Georgia, serif;
-  --font-sans: "Figtree", system-ui, sans-serif;
+  /* ---- Fonts ----------------------------------------------------------
+     To swap the body font: change --font-sans below AND the family name in
+     the Google Fonts link in index.html. Alternatives to try:
+     "Public Sans", "Instrument Sans". */
+  --font-serif: "Lustria", Georgia, "Times New Roman", serif;
+  --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---- Colour: light ------------------------------------------------ */
+  --color-paper: #f6f3ee;        /* page background */
+  --color-paper-sunk: #ece7df;   /* image placeholders, subtle fills */
+  --color-ink: #1f1d1b;          /* body text, headings (15:1 on paper) */
+  --color-graphite: #5e5a55;     /* secondary text (6.2:1) */
+  --color-rule: #d9d3c9;         /* hairlines, decorative only */
+  --color-accent: #1d5c63;       /* teal: links, buttons, focus (6.9:1) */
+  --color-on-accent: #f6f3ee;    /* text on teal (6.9:1) */
+  --color-highlight: #d9894a;    /* apricot: decoration only, never text */
+
+  /* ---- Type scale (M3-inspired; Lustria is 400 only, so hierarchy
+          comes from size, spacing and colour — never faux-bold) ----- */
+  --text-display: clamp(2.25rem, 1.6rem + 3.2vw, 3.5rem);   /* 36 → 56px */
+  --text-headline-l: clamp(2rem, 1.6rem + 1.8vw, 2.5rem);   /* 32 → 40px */
+  --text-headline-m: clamp(1.625rem, 1.4rem + 1vw, 2rem);   /* 26 → 32px */
+  --text-title-l: 1.5rem;        /* 24px */
+  --text-title-m: 1.125rem;      /* 18px */
+  --text-body-l: 1.125rem;       /* 18px */
+  --text-body-m: 1rem;           /* 16px */
+  --text-label: 0.875rem;        /* 14px */
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+
+  --measure: 65ch;               /* max line length for body text */
+
+  /* ---- Spacing (4px grid) -------------------------------------------- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+  --space-24: 6rem;    /* 96 */
+
+  --page-max: 75rem;   /* 1200px */
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --section-gap: clamp(4rem, 3rem + 4vw, 6rem);
+
+  /* ---- Shape: deliberately mixed, not one radius everywhere ---------- */
+  --radius-media: 2px;
+  --radius-control: 999px;       /* pill buttons */
+  --radius-focus: 4px;
+
+  /* ---- Interaction (M3 state layers, 48px targets) ------------------- */
+  --target-min: 48px;
+  --state-hover: 8%;
+  --state-focus: 10%;
+  --state-pressed: 12%;
+  --focus-offset: 3px;
+
+  /* ---- Motion -------------------------------------------------------- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-short: 150ms;
+  --duration-medium: 250ms;
+
+  color-scheme: light dark;
 }
 
-body {
-  margin: 0;
-  padding: 24px;
-  font-family: var(--font-sans);
-  line-height: 1.5;
+/* ---- Colour: dark ---------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #161514;
+    --color-paper-sunk: #211f1d;
+    --color-ink: #ece8e1;        /* 14.9:1 */
+    --color-graphite: #a8a29a;   /* 7.2:1 */
+    --color-rule: #34312d;
+    --color-accent: #7cc3c9;     /* 9.1:1 */
+    --color-on-accent: #161514;
+    --color-highlight: #e8a46b;
+  }
 }
 
-h1, h2, h3 {
-  font-family: var(--font-serif);
-  font-weight: 400; /* Lustria has one weight: never faux-bold */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-short: 0ms;
+    --duration-medium: 0ms;
+  }
 }
