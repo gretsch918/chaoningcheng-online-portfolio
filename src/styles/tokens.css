@@ -1,0 +1,18 @@
+/* Design tokens. Placeholder until the design direction is agreed.
+   To swap the body font, change --font-sans (and the Google Fonts link in index.html). */
+:root {
+  --font-serif: "Lustria", Georgia, serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 400; /* Lustria has one weight: never faux-bold */
+}
