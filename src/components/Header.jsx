@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import content, { visibleFaq } from "../lib/content.js";
 import "./Header.css";
 
@@ -20,8 +20,11 @@ export default function Header() {
                     {item.label}
                     <span className="visually-hidden"> (opens in a new tab)</span>
                   </a>
-                ) : (
+                ) : item.href.includes("#") ? (
                   <Link to={item.href}>{item.label}</Link>
+                ) : (
+                  // NavLink marks the current page with aria-current="page"
+                  <NavLink to={item.href}>{item.label}</NavLink>
                 )}
               </li>
             ))}

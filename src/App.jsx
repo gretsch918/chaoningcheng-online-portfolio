@@ -1,6 +1,7 @@
 import { Routes, Route, Link } from "react-router";
 import Layout from "./components/Layout.jsx";
 import Home from "./pages/Home.jsx";
+import About from "./pages/About.jsx";
 
 // Placeholder until the About, case study and 404 pages are built.
 function Placeholder({ title }) {
@@ -19,7 +20,7 @@ export default function App() {
     <Layout>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<Placeholder title="About" />} />
+        <Route path="/about" element={<About />} />
         <Route path="/project/:slug" element={<Placeholder title="Case study" />} />
         <Route path="*" element={<Placeholder title="Page not found" />} />
       </Routes>

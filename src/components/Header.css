@@ -55,6 +55,14 @@
   text-underline-offset: 0.35em;
 }
 
+.site-nav a[aria-current="page"] {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-highlight);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
 .site-nav a.site-nav__cv {
   color: var(--color-accent);
   text-decoration: underline;

@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { Lexer } from "marked";
-import { prepareBody, structureHome, structureSite } from "./structure.js";
+import { prepareBody, structureAbout, structureHome, structureSite } from "./structure.js";
 
 const VIRTUAL_ID = "virtual:content";
 const RESOLVED_ID = "\0" + VIRTUAL_ID;
@@ -39,9 +39,7 @@ function loadContent(root) {
   return {
     site: structureSite(readMarkdown(path.join(dir, "site.md"))),
     home: structureHome(readMarkdown(path.join(dir, "home.md"))),
-    about: (({ data, tokens }) => ({ ...data, body: prepareBody(tokens) }))(
-      readMarkdown(path.join(dir, "about.md")),
-    ),
+    about: structureAbout(readMarkdown(path.join(dir, "about.md"))),
     caseStudies,
     // Image sizes keyed by path, so the Image component can reserve space.
     images: Object.fromEntries(

@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import content, { isTodo, mailto, visibleFaq } from "../lib/content.js";
+import content, { isTodo, mailto, SHOW_DRAFTS, visibleFaq } from "../lib/content.js";
 import usePageMeta from "../lib/usePageMeta.js";
 import Blocks from "../components/Markdown.jsx";
 import Image from "../components/Image.jsx";
@@ -25,7 +25,8 @@ function Intro() {
 }
 
 function Tools() {
-  const tools = content.site.tools;
+  // Unnamed tools only show (as a marker) while developing.
+  const tools = content.site.tools.filter((tool) => !isTodo(tool.name) || SHOW_DRAFTS);
   return (
     <section className="tools container" aria-labelledby="tools-title">
       <h2 id="tools-title" className="tools__title">I am familiar with</h2>

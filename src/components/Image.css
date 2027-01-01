@@ -35,3 +35,15 @@
     color-mix(in srgb, var(--color-rule) 45%, transparent) 10px 11px
   );
 }
+
+/* In very small images (logos, thumbnails) the alt text doesn't fit:
+   hide it visually. Screen readers still get it from aria-label. */
+.image {
+  container-type: inline-size;
+}
+
+@container (max-width: 7rem) {
+  .image__placeholder > span {
+    display: none;
+  }
+}
