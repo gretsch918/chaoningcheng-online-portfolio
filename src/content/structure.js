@@ -14,7 +14,7 @@ function slim(tokens) {
   return tokens
     .filter((t) => t.type !== "space" && !isComment(t))
     .map((t) => {
-      if (t.type === "gallery") return t; // already in its final shape
+      if (t.type === "gallery" || t.type === "hero") return t; // already in final shape
       const out = { type: t.type };
       for (const key of ["depth", "text", "href", "title", "ordered", "start", "lang"]) {
         if (t[key] !== undefined && t[key] !== null && t[key] !== "") out[key] = t[key];
@@ -62,8 +62,63 @@ function groupGalleries(tokens) {
   return out;
 }
 
+// `<!-- hero image + facts grid render here -->` marks where a case study's hero goes.
+function markHero(tokens) {
+  return tokens.map((t) =>
+    t.type === "html" && /<!--\s*hero image/i.test(t.raw) ? { type: "hero" } : t,
+  );
+}
+
+// Groups runs of paragraphs that share a writing pattern:
+//   "**Learn** — text"        → steps   (a real sequence: Learn / Make / Check)
+//   "**Title**⏎ text"          → lessons (a set of points, no order)
+function groupPatterns(tokens) {
+  const kind = (t) => {
+    if (t.type !== "paragraph" || t.tokens?.[0]?.type !== "strong") return null;
+    const next = t.tokens[1];
+    if (next?.type === "text" && /^\s*[—–]\s/.test(next.text)) return "steps";
+    if (next?.type === "text" && next.text.startsWith("\n")) return "lessons";
+    return null;
+  };
+  // The rest of the paragraph after the bold lead-in, without the joining dash or line break.
+  const rest = (t, pattern) => {
+    const [, first, ...others] = t.tokens;
+    const text = first.text.replace(pattern, "");
+    return [{ ...first, text, tokens: undefined }, ...others].filter((x) => x.text !== "");
+  };
+
+  const out = [];
+  for (const t of tokens) {
+    const k = kind(t);
+    if (!k) {
+      out.push(t);
+      continue;
+    }
+    const item =
+      k === "steps"
+        ? { label: t.tokens[0].text, tokens: rest(t, /^\s*[—–]\s*/) }
+        : { title: t.tokens[0].text, tokens: rest(t, /^\n/) };
+    const last = out.at(-1);
+    if (last?.type === k) last.items.push(item);
+    else out.push({ type: k, items: [item] });
+  }
+  return out;
+}
+
+// Heading levels must not skip (h1 → h3) for screen-reader navigation.
+// Keep the written depth for styling, and add a corrected `level` for the HTML tag.
+function normalizeHeadings(tokens) {
+  const stack = [];
+  return tokens.map((t) => {
+    if (t.type !== "heading") return t;
+    while (stack.length && stack.at(-1) >= t.depth) stack.pop();
+    stack.push(t.depth);
+    return stack.length === t.depth ? t : { ...t, level: stack.length };
+  });
+}
+
 export function prepareBody(tokens) {
-  return slim(groupGalleries(tokens));
+  return normalizeHeadings(groupPatterns(slim(markHero(groupGalleries(tokens)))));
 }
 
 // Splits a token list into sections keyed by heading text.

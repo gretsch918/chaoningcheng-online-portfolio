@@ -1,0 +1,138 @@
+.stepper {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-8);
+  border-block: 1px solid var(--color-ink);
+}
+
+.stepper__caption {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: var(--text-title-m);
+  line-height: var(--leading-snug);
+}
+
+.stepper__count {
+  color: var(--color-graphite);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.stepper__controls .button {
+  flex: none;
+  padding-inline: var(--space-4);
+}
+
+.stepper__controls .button[aria-disabled="true"] {
+  border-color: var(--color-rule);
+  color: var(--color-graphite);
+  cursor: default;
+}
+
+.stepper__controls .button[aria-disabled="true"]::before {
+  display: none;
+}
+
+.stepper__progress {
+  flex: 1;
+  height: 2px;
+  background: var(--color-rule);
+}
+
+.stepper__progress span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transition: width var(--duration-medium) var(--ease-standard);
+}
+
+.stepper__index summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  min-height: var(--target-min);
+  color: var(--color-graphite);
+  font-size: var(--text-label);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.stepper__index summary::-webkit-details-marker {
+  display: none;
+}
+
+.stepper__index summary::after {
+  content: "+";
+  color: var(--color-accent);
+  font-size: var(--text-title-l);
+  font-weight: 400;
+  transition: transform var(--duration-short) var(--ease-standard);
+}
+
+.stepper__index[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.stepper__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-rule);
+}
+
+.stepper__jump {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--space-3) var(--space-2);
+  border: 0;
+  border-bottom: 1px solid var(--color-rule);
+  background: transparent;
+  color: var(--color-graphite);
+  font: inherit;
+  font-size: var(--text-label);
+  line-height: var(--leading-snug);
+  text-align: left;
+  cursor: pointer;
+}
+
+.stepper__jump:hover {
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-ink) var(--state-hover), transparent);
+}
+
+.stepper__jump[aria-current="step"] {
+  color: var(--color-ink);
+  box-shadow: inset 3px 0 0 var(--color-highlight);
+}
+
+.stepper__jump-number {
+  flex: none;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 60rem) {
+  .stepper {
+    grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr);
+    align-items: start;
+  }
+  /* Keep the image in view while scanning the step list. */
+  .stepper__stage {
+    position: sticky;
+    top: var(--space-6);
+  }
+}

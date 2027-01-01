@@ -57,17 +57,20 @@ const onlyImages = (tokens) =>
 
 const isNotice = (t) => /^\s*\*?Confidentiality Notice/i.test(t.tokens?.[0]?.text ?? "");
 
-function Block({ token: t, headingOffset, renderGallery }) {
+function Block({ token: t, headingOffset, renderGallery, renderHero }) {
   switch (t.type) {
     case "heading": {
-      const Tag = `h${Math.min(6, t.depth + headingOffset)}`;
+      // `level` is set when the written depth would skip a level (see structure.js).
+      const Tag = `h${Math.min(6, (t.level ?? t.depth) + headingOffset)}`;
       return <Tag className={`md-h${t.depth}`}><Inline tokens={t.tokens} text={t.text} /></Tag>;
     }
     case "paragraph":
       if (onlyImages(t.tokens)) {
-        return t.tokens
-          .filter((x) => x.type === "image")
-          .map((img, i) => <Figure key={i} src={img.href} alt={img.text} caption={img.title} />);
+        const images = t.tokens.filter((x) => x.type === "image");
+        const figures = images.map((img, i) => (
+          <Figure key={i} src={img.href} alt={img.text} caption={img.title} />
+        ));
+        return images.length > 1 ? <div className="md-figure-group">{figures}</div> : figures;
       }
       return <p><Inline tokens={t.tokens} text={t.text} /></p>;
     case "list": {
@@ -124,6 +127,32 @@ function Block({ token: t, headingOffset, renderGallery }) {
           {t.images.map((img, i) => <Figure key={i} {...img} />)}
         </div>
       );
+    case "steps":
+      // A real sequence (e.g. Learn → Make → Check): numbered and connected.
+      return (
+        <ol className="md-steps">
+          {t.items.map((item, i) => (
+            <li key={i} className="md-steps__item">
+              <span className="md-steps__label">{item.label}</span>
+              <p><Inline tokens={item.tokens} /></p>
+            </li>
+          ))}
+        </ol>
+      );
+    case "lessons":
+      // A set of points with no order: a grid, no numbers.
+      return (
+        <ul className="md-lessons">
+          {t.items.map((item, i) => (
+            <li key={i} className="md-lessons__item">
+              <h3 className="md-lessons__title">{item.title}</h3>
+              <p><Inline tokens={item.tokens} /></p>
+            </li>
+          ))}
+        </ul>
+      );
+    case "hero":
+      return renderHero ? renderHero() : null;
     case "hr":
       return <hr />;
     case "code":
@@ -133,8 +162,15 @@ function Block({ token: t, headingOffset, renderGallery }) {
   }
 }
 
-export default function Blocks({ tokens, headingOffset = 0, renderGallery }) {
+// renderGallery / renderHero let a page decide how those blocks look.
+export default function Blocks({ tokens, headingOffset = 0, renderGallery, renderHero }) {
   return tokens.map((t, i) => (
-    <Block key={i} token={t} headingOffset={headingOffset} renderGallery={renderGallery} />
+    <Block
+      key={i}
+      token={t}
+      headingOffset={headingOffset}
+      renderGallery={renderGallery}
+      renderHero={renderHero}
+    />
   ));
 }

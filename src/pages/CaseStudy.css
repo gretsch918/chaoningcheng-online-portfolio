@@ -1,0 +1,342 @@
+/* ---- Prose layout: text column on the left, media can run wider ------- */
+
+.cs-prose {
+  display: grid;
+  grid-template-columns:
+    [wide-start text-start] minmax(0, 44rem)
+    [text-end] minmax(0, 1fr)
+    [wide-end];
+  align-content: start;
+}
+
+.cs-prose > * {
+  grid-column: text;
+}
+
+.cs-prose > :is(.md-figure, .md-figure-group, .md-gallery, .md-lessons, .stepper, .cs-hero, .md-table) {
+  grid-column: wide;
+}
+
+.cs-prose > p,
+.cs-prose > ul,
+.cs-prose > ol:not(.md-steps) {
+  font-size: var(--text-body-l);
+}
+
+.cs-prose > * + * {
+  margin-top: var(--space-6);
+}
+
+.cs-prose > :is(.md-figure, .md-figure-group, .md-gallery, .stepper, .md-quote) {
+  margin-block: var(--space-12);
+}
+
+.cs-prose > ul,
+.cs-prose > ol:not(.md-steps) {
+  padding-left: 1.25em;
+}
+
+.cs-prose li + li {
+  margin-top: var(--space-2);
+}
+
+/* Section headings read like chapter openings: a rule, then the title. */
+.cs-prose > .md-h2 {
+  grid-column: wide;
+  margin-top: var(--space-24);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-ink);
+  font-size: var(--text-headline-m);
+}
+
+.cs-prose > .md-h3 {
+  margin-top: var(--space-12);
+  font-size: var(--text-title-l);
+  line-height: var(--leading-snug);
+}
+
+/* A stepper right before a new section: one rule between them, not two. */
+.cs-prose > .stepper:has(+ .md-h2) {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.cs-prose > .stepper + .md-h2 {
+  margin-top: var(--space-4);
+}
+
+.cs-prose > .md-h2 + *,
+.cs-prose > .md-h3 + * {
+  margin-top: var(--space-4);
+}
+
+.cs-prose > .md-h2 + .md-h3 {
+  margin-top: var(--space-8);
+}
+
+/* ---- Head ------------------------------------------------------------- */
+
+.cs-head {
+  padding-top: var(--space-8);
+}
+
+.cs-head__back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--color-graphite);
+  font-size: var(--text-label);
+  font-weight: 500;
+}
+
+.cs-head__back a::before {
+  content: "←";
+  margin-right: var(--space-2);
+}
+
+.cs-head__title {
+  max-width: 20ch;
+  margin-block: var(--space-4) var(--space-8);
+  font-size: var(--text-display);
+}
+
+.cs-head__intro > p:first-child {
+  font-size: var(--text-title-m);
+}
+
+.cs-head > .cs-hero {
+  margin-top: var(--space-12);
+}
+
+/* ---- Hero + facts ------------------------------------------------------ */
+
+.cs-hero {
+  display: grid;
+  gap: var(--space-8);
+  margin-block: var(--space-12) 0;
+}
+
+.cs-hero__figure figcaption,
+.md-figure figcaption {
+  margin-top: var(--space-3);
+  color: var(--color-graphite);
+  font-size: var(--text-label);
+  line-height: var(--leading-snug);
+}
+
+.cs-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-6) var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-ink);
+}
+
+.cs-facts dt {
+  color: var(--color-graphite);
+  font-size: var(--text-label);
+}
+
+.cs-facts dd {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-title-m);
+  line-height: var(--leading-snug);
+}
+
+/* ---- Figures and galleries --------------------------------------------- */
+
+.md-figure-group,
+.md-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-8) var(--space-6);
+  align-items: start;
+}
+
+/* ---- Confidentiality notice (not a quote) ------------------------------ */
+
+.md-notice {
+  padding: var(--space-4) var(--space-6);
+  border: 1px solid var(--color-rule);
+  background: var(--color-paper-sunk);
+  color: var(--color-graphite);
+  font-size: var(--text-label);
+  line-height: var(--leading-body);
+}
+
+.md-notice em {
+  font-style: normal;
+}
+
+/* ---- Pull quote ------------------------------------------------------- */
+
+.md-quote {
+  padding-left: var(--space-6);
+  border-left: 2px solid var(--color-accent);
+  font-family: var(--font-serif);
+  font-size: var(--text-headline-m);
+  line-height: var(--leading-snug);
+}
+
+/* ---- Steps: a numbered, connected sequence ------------------------------ */
+
+.md-steps {
+  margin: var(--space-8) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.md-steps__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding: 0 0 var(--space-8) var(--space-8);
+  counter-increment: step;
+}
+
+/* The dot and the line that joins each step to the next. */
+.md-steps__item::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.md-steps__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(0.55em + 13px);
+  bottom: 4px;
+  left: 4px;
+  width: 1px;
+  background: var(--color-rule);
+}
+
+.md-steps__label {
+  font-family: var(--font-serif);
+  font-size: var(--text-title-l);
+  line-height: var(--leading-snug);
+}
+
+.md-steps__label::before {
+  content: counter(step, decimal-leading-zero) " ";
+  color: var(--color-accent);
+}
+
+.md-steps__item p {
+  font-size: var(--text-body-l);
+}
+
+/* ---- Lessons: a set, no order ------------------------------------------ */
+
+.md-lessons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-8);
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-lessons__item {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-rule);
+}
+
+.md-lessons__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-title-m);
+  line-height: var(--leading-snug);
+}
+
+.md-lessons__item p {
+  color: var(--color-graphite);
+}
+
+/* ---- Tables (if any appear in content) --------------------------------- */
+
+.md-table {
+  overflow-x: auto;
+}
+
+.md-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.md-table th,
+.md-table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* ---- Next case study --------------------------------------------------- */
+
+.cs-next {
+  margin-top: var(--section-gap);
+}
+
+.cs-next__link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+  border-block: 1px solid var(--color-ink);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.cs-next__label {
+  font-family: var(--font-serif);
+  font-size: var(--text-headline-m);
+  line-height: var(--leading-snug);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--duration-medium) var(--ease-standard);
+}
+
+.cs-next__label::before {
+  content: "Next";
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-graphite);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cs-next__link--back .cs-next__label::before {
+  content: none;
+}
+
+.cs-next__link:hover .cs-next__label {
+  text-decoration-color: var(--color-highlight);
+}
+
+.cs-next__arrow {
+  color: var(--color-accent);
+  font-size: var(--text-headline-m);
+  transition: transform var(--duration-medium) var(--ease-standard);
+}
+
+.cs-next__link:hover .cs-next__arrow {
+  transform: translateX(var(--space-2));
+}
+
+/* A single figure runs wider than the text, but not edge to edge. */
+.cs-prose > .md-figure {
+  max-width: 60rem;
+}
