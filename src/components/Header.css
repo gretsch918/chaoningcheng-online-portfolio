@@ -12,10 +12,19 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--target-min);
+  min-width: var(--target-min);
   color: var(--color-ink);
-  font-family: var(--font-serif);
-  font-size: var(--text-title-l);
   text-decoration: none;
+  border-radius: 50%;
+}
+
+.site-header__name svg {
+  display: block;
+  transition: color var(--duration-short) var(--ease-standard);
+}
+
+.site-header__name:hover {
+  color: var(--color-accent);
 }
 
 .site-nav {

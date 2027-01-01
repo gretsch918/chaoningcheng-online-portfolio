@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router";
 import content, { visibleFaq } from "../lib/content.js";
+import Logo from "./Logo.jsx";
 import "./Header.css";
 
 export default function Header() {
@@ -10,7 +11,10 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link to="/" className="site-header__name">{site.name}</Link>
+        <Link to="/" className="site-header__name">
+          <Logo />
+          <span className="visually-hidden">{site.name}, home</span>
+        </Link>
         <nav aria-label="Main">
           <ul className="site-nav">
             {nav.map((item) => (
