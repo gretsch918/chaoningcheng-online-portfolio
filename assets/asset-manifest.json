@@ -1,0 +1,509 @@
+{
+  "note": "Image inventory from the old Framer site. 'path' is where each file should live under public/. Download with scripts/download-assets.mjs (run on your own machine).",
+  "images": [
+    {
+      "path": "/images/social/og-home.jpeg",
+      "used_on": "site meta (social preview)",
+      "alt": "Social preview image",
+      "width": null,
+      "height": null,
+      "source": "https://framerusercontent.com/images/AKV1OY22wzxamK598s22kFrb5qw.jpeg"
+    },
+    {
+      "path": "/images/social/og-about.jpeg",
+      "used_on": "about meta",
+      "alt": "Social preview image",
+      "width": null,
+      "height": null,
+      "source": "https://framerusercontent.com/assets/0SDNC9i1jvmkqzdMkoHXtW9GwI.jpeg"
+    },
+    {
+      "path": "/images/social/og-constant-change.png",
+      "used_on": "case study meta",
+      "alt": "Social preview image",
+      "width": null,
+      "height": null,
+      "source": "https://framerusercontent.com/assets/v3se7Y1AngGjiYgCOM6UTcLNKE.png"
+    },
+    {
+      "path": "/images/social/og-human-ai.png",
+      "used_on": "case study meta",
+      "alt": "Social preview image",
+      "width": null,
+      "height": null,
+      "source": "https://framerusercontent.com/assets/HFBFmPZrjHZ6GaDDm8S72QpJEM.png"
+    },
+    {
+      "path": "/images/social/og-ai-partner.png",
+      "used_on": "case study meta",
+      "alt": "Social preview image",
+      "width": null,
+      "height": null,
+      "source": "https://framerusercontent.com/assets/yp1fbSxpquSa09iiT11sHPxOFxs.png"
+    },
+    {
+      "path": "/images/social/og-identityfinders.png",
+      "used_on": "case study meta",
+      "alt": "Social preview image",
+      "width": null,
+      "height": null,
+      "source": "https://framerusercontent.com/assets/32EMiyYXlIKq0siiUXGlbUPKXhY.png"
+    },
+    {
+      "path": "/images/home/profile.png",
+      "used_on": "home",
+      "alt": "Portrait of Chao-Ning Cheng",
+      "width": 864,
+      "height": 1184,
+      "source": "https://framerusercontent.com/images/5RdF9iLs96AsyircuBhr7KD0j7s.png"
+    },
+    {
+      "path": "/images/tools/microsoft-365.png",
+      "used_on": "home",
+      "alt": "Microsoft 365 logo",
+      "width": 1862,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/o4ZZavIwVEV3BwdZ7HRnU6LUdvc.png"
+    },
+    {
+      "path": "/images/tools/axure.svg",
+      "used_on": "home",
+      "alt": "Axure logo",
+      "width": 2500,
+      "height": 713,
+      "source": "https://framerusercontent.com/images/1ApZtf66ML1YHdKQguJBBiQUEXg.svg"
+    },
+    {
+      "path": "/images/tools/miro.png",
+      "used_on": "home",
+      "alt": "Miro logo",
+      "width": 400,
+      "height": 400,
+      "source": "https://framerusercontent.com/images/ksN15SRsu6cup2TpO1yj5gkg5M.png"
+    },
+    {
+      "path": "/images/tools/tool-unknown-1.png",
+      "used_on": "home",
+      "alt": "TODO: tool name",
+      "width": 800,
+      "height": 1200,
+      "source": "https://framerusercontent.com/images/Pxfjp142gBOSoN5QAIirhUygA.png"
+    },
+    {
+      "path": "/images/tools/tool-unknown-2.png",
+      "used_on": "home",
+      "alt": "TODO: tool name",
+      "width": 280,
+      "height": 280,
+      "source": "https://framerusercontent.com/images/hJUDajqKcnR2wNs26cjV3sbEyk.png"
+    },
+    {
+      "path": "/images/tools/tool-unknown-3.png",
+      "used_on": "home",
+      "alt": "TODO: tool name",
+      "width": 371,
+      "height": 442,
+      "source": "https://framerusercontent.com/images/7VHU5xVj8ZDkupBUOk4zv2ml8.png"
+    },
+    {
+      "path": "/images/tools/chatgpt.png",
+      "used_on": "home",
+      "alt": "ChatGPT logo",
+      "width": 1024,
+      "height": 1024,
+      "source": "https://framerusercontent.com/images/k0DcbU9GCPybXEIavVYyr2ETjg.png"
+    },
+    {
+      "path": "/images/cards/constant-change.png",
+      "used_on": "home card",
+      "alt": "Nexis+ AI interface showing a company profile next to an AI chat",
+      "width": 1062,
+      "height": 690,
+      "source": "https://framerusercontent.com/images/NqOdEVoOpPfGkRbIdtTsEp3Qj8.png"
+    },
+    {
+      "path": "/images/cards/human-ai.png",
+      "used_on": "home card",
+      "alt": "AI UX design screens from Nexis+ AI",
+      "width": 973,
+      "height": 744,
+      "source": "https://framerusercontent.com/images/Or1CW6DOkQED7kMEznyMThcNZg.png"
+    },
+    {
+      "path": "/images/cards/human-ai-alt.png",
+      "used_on": "home card (old mobile variant)",
+      "alt": "AI UX design screens from Nexis+ AI",
+      "width": 1184,
+      "height": 864,
+      "source": "https://framerusercontent.com/images/HFBFmPZrjHZ6GaDDm8S72QpJEM.png"
+    },
+    {
+      "path": "/images/cards/ai-partner.png",
+      "used_on": "home card",
+      "alt": "Using AI in my design workflow",
+      "width": 1168,
+      "height": 780,
+      "source": "https://framerusercontent.com/images/9CpBMGKOCqkg4M7ws4LJotLzs.png"
+    },
+    {
+      "path": "/images/cards/ai-partner-alt.png",
+      "used_on": "home card (old mobile variant)",
+      "alt": "Using AI in my design workflow",
+      "width": 1184,
+      "height": 864,
+      "source": "https://framerusercontent.com/images/yp1fbSxpquSa09iiT11sHPxOFxs.png"
+    },
+    {
+      "path": "/images/cards/identityfinders.png",
+      "used_on": "home card",
+      "alt": "IdentityFinders landing page design",
+      "width": 1408,
+      "height": 736,
+      "source": "https://framerusercontent.com/images/32EMiyYXlIKq0siiUXGlbUPKXhY.png"
+    },
+    {
+      "path": "/images/identityfinders/logo.svg",
+      "used_on": "home card",
+      "alt": "IdentityFinders logo",
+      "width": 451,
+      "height": 84,
+      "source": "https://framerusercontent.com/images/P655l6fXPnXDRvZEjTsUuvzlJ4.svg"
+    },
+    {
+      "path": "/images/cards/food-waste.jpg",
+      "used_on": "home card",
+      "alt": "TODO: describe the mobile app screen",
+      "width": 2160,
+      "height": 3840,
+      "source": "https://framerusercontent.com/images/VqTxhJXVio3kjREdQWycvgH8bE8.jpg"
+    },
+    {
+      "path": "/images/about/photo-1.png",
+      "used_on": "about",
+      "alt": "Portrait of Chao-Ning Cheng",
+      "width": 864,
+      "height": 1104,
+      "source": "https://framerusercontent.com/images/yYJVoHGWkaChiG3ygtMKDdaUGS0.png"
+    },
+    {
+      "path": "/images/about/photo-2.png",
+      "used_on": "about",
+      "alt": "TODO: describe",
+      "width": 864,
+      "height": 1093,
+      "source": "https://framerusercontent.com/images/nJex2Zdl82XXHAEiNn9hKM24.png"
+    },
+    {
+      "path": "/images/about/life-1.jpg",
+      "used_on": "about",
+      "alt": "TODO: describe",
+      "width": 1434,
+      "height": 1776,
+      "source": "https://framerusercontent.com/images/st9EWwpoH76rFifaNgLcVlaFDcI.jpg"
+    },
+    {
+      "path": "/images/about/life-2.jpg",
+      "used_on": "about",
+      "alt": "TODO: describe",
+      "width": 1431,
+      "height": 1776,
+      "source": "https://framerusercontent.com/images/3xRA2ub3qChsysbAZqHxss3apSc.jpg"
+    },
+    {
+      "path": "/images/about/podcast-yc.jpeg",
+      "used_on": "about",
+      "alt": "Y Combinator logo",
+      "width": 640,
+      "height": 640,
+      "source": "https://framerusercontent.com/images/xInGPAw7zvCeuyecDinqbg5K8E.jpeg"
+    },
+    {
+      "path": "/images/about/book-cover.jpg",
+      "used_on": "about",
+      "alt": "Cover of Why Has Nobody Told Me This Before?",
+      "width": 1591,
+      "height": 2560,
+      "source": "https://framerusercontent.com/images/ecH1zo6xtEeWurwTk3d3R0Y8GQ.jpg"
+    },
+    {
+      "path": "/images/nexis/profile-complete.jpg",
+      "used_on": "constant-change, human-ai, ai-partner",
+      "alt": "Nexis+ AI company profile displayed alongside the AI chat",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/WvJYiAhLPIGC1N3LwkMYNIZ9c.jpg"
+    },
+    {
+      "path": "/images/nexis/legacy-1.png",
+      "used_on": "constant-change",
+      "alt": "TODO: describe legacy screen",
+      "width": 1188,
+      "height": 981,
+      "source": "https://framerusercontent.com/images/dNEWWHPfTZWhcmucnmt3Cu6sLAE.png"
+    },
+    {
+      "path": "/images/nexis/legacy-2.png",
+      "used_on": "constant-change",
+      "alt": "Interface of the legacy company search product",
+      "width": 970,
+      "height": 834,
+      "source": "https://framerusercontent.com/images/5TA7oF3FaH7WtrnQWyW1DYYA.png"
+    },
+    {
+      "path": "/images/nexis/lean-ux-process.png",
+      "used_on": "constant-change",
+      "alt": "Lean UX cycle diagram: Learn, Make, Check",
+      "width": 2040,
+      "height": 1096,
+      "source": "https://framerusercontent.com/images/ltkP11ZQa5VPFbAytmQsjnuQ8f8.png"
+    },
+    {
+      "path": "/images/nexis/task-analysis.jpg",
+      "used_on": "constant-change",
+      "alt": "Research-based use case task analysis",
+      "width": 914,
+      "height": 1094,
+      "source": "https://framerusercontent.com/images/776p6AT5wLiyLTYFOTqHyWA8qk.jpg"
+    },
+    {
+      "path": "/images/nexis/ia-redesign.jpg",
+      "used_on": "constant-change",
+      "alt": "The company profile information architecture redesign",
+      "width": 3790,
+      "height": 4221,
+      "source": "https://framerusercontent.com/images/8o9NGHOEZHWWl0QtHCB02HJYx0.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-01-chat-home.jpg",
+      "used_on": "constant-change",
+      "alt": "Starting from AI chat homepage",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/A9AMHiSTuYjhRHP9nsKtCn2aPmg.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-02-ai-response.jpg",
+      "used_on": "constant-change",
+      "alt": "Getting AI response",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/0XydcZyxZi8Wr45lt8UMzQjL9o.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-03-preview.jpg",
+      "used_on": "constant-change, human-ai",
+      "alt": "Previewing company data",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/nhbqzQHW8sQejuUvG6vJEdfv0.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-04-loading.jpg",
+      "used_on": "constant-change, human-ai",
+      "alt": "Waiting for the system rendering data/info",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/rZWKDmfKIU3eUEltUSqwztwPHg.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-06-actions.jpg",
+      "used_on": "constant-change",
+      "alt": "Actions available on company profiles",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/mM3Qepp2wbhyWG8cRUAIqUGPYM.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-07-sources.jpg",
+      "used_on": "constant-change",
+      "alt": "Managing data sources of the company profile",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/Gt1pZ76SO9PDA8AMItbUMyRE0JQ.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-08-competitors-prompt.jpg",
+      "used_on": "constant-change",
+      "alt": "Entering the second prompt - competitors",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/fxZVyMAAYK7VWBXvaU6QZzVHww.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-09-another-company.jpg",
+      "used_on": "constant-change",
+      "alt": "Checking on another company from 2nd response",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/cYZrvIfyXTNooQHwOhBIUpEyA.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-10-competitor-profile.jpg",
+      "used_on": "constant-change",
+      "alt": "Viewing the competitor's profile",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/IMqjNWh9gtIjX0JPuIaM176zmE.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-11-multiple-companies.jpg",
+      "used_on": "constant-change",
+      "alt": "Viewing multiple companies from the response",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/p7LyiNLQ6OJ73UftjxIX5409OTI.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-12-follow-up.jpg",
+      "used_on": "constant-change, human-ai",
+      "alt": "Following up on a specific data point",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/3JwJIYV18L8H2iko2GjN7iDP8.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-13-follow-up-options.jpg",
+      "used_on": "constant-change",
+      "alt": "Viewing options to follow up with the prompt",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/oyAwwnJmexj7IThiRSI2CosksXU.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-14-branch-select.jpg",
+      "used_on": "constant-change",
+      "alt": "Selecting branching into a new chat",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/p4kPUCSoIHgn8T1I7sypAemBXtY.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-15-branch.jpg",
+      "used_on": "constant-change",
+      "alt": "Branching the chat under the main chat",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/8tDpU7rhvOlrOfHfzG1LuhHBUc8.jpg"
+    },
+    {
+      "path": "/images/nexis/journey-16-back-to-main.jpg",
+      "used_on": "constant-change",
+      "alt": "Back to the main chat to continue research",
+      "width": 2880,
+      "height": 2048,
+      "source": "https://framerusercontent.com/images/eKZKJZvMUWKqMMKzcfUTmHxIQI8.jpg"
+    },
+    {
+      "path": "/images/nexis/loading-variants.jpg",
+      "used_on": "human-ai",
+      "alt": "Loading message variants for steps",
+      "width": 1042,
+      "height": 1120,
+      "source": "https://framerusercontent.com/images/jkkiEfbHWcoW4ZtYgGjA2xm6j6k.jpg"
+    },
+    {
+      "path": "/images/nexis/source-modal.jpg",
+      "used_on": "human-ai",
+      "alt": "Company profile data source management modal",
+      "width": 2160,
+      "height": 1536,
+      "source": "https://framerusercontent.com/images/MtfMfmoQAIMuvqquiT0PLTyQA.jpg"
+    },
+    {
+      "path": "/images/ai-partner/task-analysis.jpg",
+      "used_on": "ai-partner",
+      "alt": "AI-assisted task analysis on TA's use cases",
+      "width": 5647,
+      "height": 2833,
+      "source": "https://framerusercontent.com/images/hMgp0mdd3NcADckgryJXV4AnJo.jpg"
+    },
+    {
+      "path": "/images/identityfinders/landing-key-visual.png",
+      "used_on": "identityfinders",
+      "alt": "IdentityFinders landing page key visual",
+      "width": 1240,
+      "height": 666,
+      "source": "https://framerusercontent.com/images/2CwxNLXu0FPIKWZ7y1S7VUc50g.png"
+    },
+    {
+      "path": "/images/identityfinders/brand-detail.png",
+      "used_on": "identityfinders",
+      "alt": "TODO: describe",
+      "width": 238,
+      "height": 416,
+      "source": "https://framerusercontent.com/images/PBFqxSap8VAcXHNouJyYStzzhH4.png"
+    },
+    {
+      "path": "/images/identityfinders/mind-map.png",
+      "used_on": "identityfinders",
+      "alt": "Mind-mapping the brand's key concept to guide design direction",
+      "width": 1293,
+      "height": 739,
+      "source": "https://framerusercontent.com/images/NLfJkkf6vgjyK1ZQ3e9PgK7E.png"
+    },
+    {
+      "path": "/images/identityfinders/exploration-1.png",
+      "used_on": "identityfinders",
+      "alt": "TODO: describe",
+      "width": 982,
+      "height": 551,
+      "source": "https://framerusercontent.com/images/yq8YAa2752gVvGAZL5CrCHSTrU.png"
+    },
+    {
+      "path": "/images/identityfinders/exploration-2.png",
+      "used_on": "identityfinders",
+      "alt": "TODO: describe",
+      "width": 983,
+      "height": 553,
+      "source": "https://framerusercontent.com/images/Cx23o73CsNhKE2WNmY4P2VslGy8.png"
+    },
+    {
+      "path": "/images/identityfinders/exploration-3.png",
+      "used_on": "identityfinders",
+      "alt": "TODO: describe",
+      "width": 963,
+      "height": 553,
+      "source": "https://framerusercontent.com/images/G1sQ74Q5fniCjCGGOO5WYIgI.png"
+    },
+    {
+      "path": "/images/identityfinders/exploration-4.png",
+      "used_on": "identityfinders",
+      "alt": "TODO: describe",
+      "width": 1028,
+      "height": 582,
+      "source": "https://framerusercontent.com/images/mNiap0FfUNnOYkLBq1IG5vb0U.png"
+    },
+    {
+      "path": "/images/identityfinders/exploration-5.png",
+      "used_on": "identityfinders",
+      "alt": "TODO: describe",
+      "width": 1027,
+      "height": 582,
+      "source": "https://framerusercontent.com/images/UzQb3y87TUaX4FfaB2FylI7jgQ.png"
+    },
+    {
+      "path": "/images/identityfinders/longlist-1.jpg",
+      "used_on": "identityfinders",
+      "alt": "TODO: describe",
+      "width": 3001,
+      "height": 3794,
+      "source": "https://framerusercontent.com/images/4tWTNWR1OhG6Nn6DtlRScsPj30.jpg"
+    },
+    {
+      "path": "/images/identityfinders/longlist-2.jpg",
+      "used_on": "identityfinders",
+      "alt": "TODO: describe",
+      "width": 3001,
+      "height": 4632,
+      "source": "https://framerusercontent.com/images/9VQ4nesj18eAGC5fvISTIsSNToU.jpg"
+    },
+    {
+      "path": "/images/identityfinders/style-guide.jpg",
+      "used_on": "identityfinders",
+      "alt": "IdentityFinders's Style Guide",
+      "width": 4782,
+      "height": 3980,
+      "source": "https://framerusercontent.com/images/qzjMDAluQ3luwCHYyzWJGo6Z5PM.jpg"
+    }
+  ]
+}
