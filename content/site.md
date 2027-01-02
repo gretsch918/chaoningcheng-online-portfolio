@@ -63,17 +63,19 @@ Links: LinkedIn, email address
 
 ## FAQ
 
-<!-- TODO: answers were in collapsed accordions and could not be extracted. Copy them from the Framer editor. -->
+<!-- Each answer can have several paragraphs: leave a blank line between them, indented like the answer. -->
 
 1. How did you collaborate with designers and cross-functional partners?
-   Answer: TODO
+   Answer: I focus on aligning the team around problems, not opinions. I make the goals and user needs visible at every stage. For example, by embedding lean value canvases or research summaries directly in my design files so discussions stay centered on what we’re solving rather than personal preferences.
+
+   Also, I use story-driven presentations to explain my design rationale. By showing how I broke down user workflows, mapped data points, or synthesized insights from research, I help designers, PMs, and engineers understand *why* certain decisions were made, which leads to clearer alignment and smoother execution.
 2. What was your biggest challenge when designing for an AI-driven product?
-   Answer: TODO
+   Answer: The hardest part of designing an AI product from scratch is that there are no established patterns or “right answers”. The technology is evolving faster than the guidance around it. To navigate this, I stay actively up-to-date with leading AI tools like ChatGPT, Codex, and Claude to observe how they iterate, experiment, and respond to user feedback. More importantly, I anchor every decision in *real user problems* rather than starting with AI for its own sake. This helps me design solutions that are both innovative and genuinely useful, even when the technology landscape is uncertain.
 3. How did you work with or extend the design system?
-   Answer: TODO
+   Answer: When I joined the project, the design system was still early and didn’t support many of our use cases, so I often contributed improvements back to the core team or created local components to bridge gaps. Because Nexis+ AI serves a new audience with new workflows, I partnered with a senior visual designer to establish a dedicated component library for our business unit, ensuring both designers and developers had reusable patterns tailored to complex company data. This included shared elements like a unified toolbar, which reduced design effort, improved communication, and enabled cleaner, more maintainable implementation across features.
 4. How do you measure success in your design work?
-   Answer: TODO
+   Answer: I define success by tying design outcomes to measurable user behaviors such as document downloads, information discovery, or task completion. Also, I work closely with data partners to track them through tools like Pendo or Tableau. Alongside quantitative metrics, I conduct user testing at key stages to validate whether solutions are usable, valuable, and aligned with user intent. When research resources are limited, I supplement with feedback from Sales or Customer Success teams who interact with end users daily. This combination of data, observation, and continuous validation helps me assess impact from multiple angles.
 5. What limitations or pain points have you encountered when using AI as part of your workflow?
-   Answer: TODO
+   Answer: Interestingly, I’ve encountered many of the same issues our target users face, especially around bias and hallucination in AI-generated outputs. I treat AI as a supportive tool, but I always validate information through research, user feedback, or trusted sources. Another limitation is the difficulty of navigating long AI chat threads, which can make previous prompts or insights hard to track. Even with these challenges, the gains in automation, ideation, analysis, and content enhancement far outweigh the downsides, so I continue to use AI intentionally to strengthen my workflow.
 6. How do you keep your design skills and AI knowledge up to date?
-   Answer: TODO
+   Answer: I started my career with both design and front-end skills, and I’ve been intentional about keeping that technical foundation growing through vibe-coding, using AI-assisted coding tools to experiment, prototype, and relearn concepts I worried I might lose after choosing design over development. While Figma, Claude Code, and Codex are my strongest tools, I actively explore emerging platforms like Replit and Cursor to understand new workflows and capabilities. With AI reshaping digital product work so quickly, I try to stay open-minded, keep learning, and continuously adapt my skillset to where the industry is heading.

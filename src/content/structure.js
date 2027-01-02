@@ -188,7 +188,13 @@ export function structureSite({ data, tokens }) {
   const faq = (findSection(map, "FAQ").find((t) => t.type === "list")?.items ?? []).map((item) => {
     const [question, ...rest] = item.text.split("\n");
     const answer = rest.join("\n").replace(/^\s*Answer:\s*/, "").trim();
-    return { question: question.trim(), answer: answer && !isTodo(answer) ? answer : null };
+    if (!answer || isTodo(answer)) return { question: question.trim(), answer: null };
+    // Paragraphs are separated by a blank line; each keeps its inline Markdown (*italics*).
+    const paragraphs = answer
+      .split(/\n\s*\n/)
+      .map((text) => ({ type: "paragraph", text: text.replace(/\s*\n\s*/g, " ").trim() }))
+      .filter((p) => p.text);
+    return { question: question.trim(), answer: paragraphs };
   });
 
   return {

@@ -175,6 +175,15 @@ main:focus {
   color: var(--color-on-button-light);
 }
 
+/* Dark button: the hero's main "Get in Touch", as on the old site. */
+.button--dark {
+  min-height: 56px;
+  padding-inline: var(--space-8);
+  border-color: #000000;
+  background: #000000;
+  color: #ffffff;              /* 21:1 */
+}
+
 /* Small peach dot before the label, as on the old site. */
 .button__dot {
   width: 0.5rem;

@@ -76,47 +76,61 @@
   margin-bottom: var(--space-8);
 }
 
-/* ---- Experience ------------------------------------------------------ */
+/* ---- Experience: role left, company and dates right ------------------ */
 
 .experience {
   padding-top: var(--section-gap);
+}
+
+.experience .section-title {
+  margin-bottom: var(--space-6);
 }
 
 .experience__list {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--color-ink);
 }
 
 .experience__row {
   display: grid;
-  gap: var(--space-1);
+  gap: var(--space-2);
   padding-block: var(--space-6);
   border-bottom: 1px solid var(--color-rule);
 }
 
-.experience__dates {
-  color: var(--color-graphite);
-  font-size: var(--text-label);
-  font-variant-numeric: tabular-nums;
-}
-
 .experience__role {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: var(--text-title-l);
+  font-weight: 400;
   line-height: var(--leading-snug);
 }
 
 .experience__company {
+  font-size: var(--text-title-l);
+  line-height: var(--leading-snug);
+}
+
+.experience__when {
+  margin-top: var(--space-1);
   color: var(--color-graphite);
+  font-size: var(--text-body-l);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 50rem) {
   .experience__row {
-    grid-template-columns: 12rem minmax(0, 1fr) minmax(0, 1fr);
-    align-items: baseline;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
     column-gap: var(--space-8);
+    padding-inline: var(--space-8);
+  }
+  .experience__role,
+  .experience__company {
+    font-size: 1.75rem;
+  }
+  .experience__where {
+    text-align: right;
   }
 }
 
@@ -127,7 +141,6 @@
 }
 
 .faq__list {
-  max-width: 50rem;
   border-top: 1px solid var(--color-ink);
 }
 
@@ -174,4 +187,10 @@
 .faq__answer {
   max-width: var(--measure);
   padding-bottom: var(--space-6);
+  color: var(--color-graphite);
+  font-size: var(--text-body-l);
+}
+
+.faq__answer p + p {
+  margin-top: var(--space-4);
 }

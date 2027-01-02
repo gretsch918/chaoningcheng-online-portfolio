@@ -20,7 +20,7 @@ function Intro() {
         <div className="intro__body">
           <Blocks tokens={home.intro} />
         </div>
-        <a className="button button--light" href={mailto(site)}>
+        <a className="button button--dark" href={mailto(site)}>
           <span className="button__dot" aria-hidden="true" />
           {home.button}
         </a>
@@ -59,11 +59,13 @@ function Experience() {
       <ol className="experience__list">
         {content.site.experience.map((job) => (
           <li key={`${job.company}-${job.dates}`} className="experience__row">
-            <span className="experience__dates">{job.dates}</span>
-            <span className="experience__role">{job.role}</span>
-            <span className="experience__company">
-              {job.company}, {job.location}
-            </span>
+            <h3 className="experience__role">{job.role}</h3>
+            <div className="experience__where">
+              <p className="experience__company">{job.company}</p>
+              <p className="experience__when">
+                {job.dates}, {job.location}
+              </p>
+            </div>
           </li>
         ))}
       </ol>
@@ -82,7 +84,7 @@ function Faq() {
           <details key={item.question} className="faq__item">
             <summary>{item.question}</summary>
             <div className="faq__answer">
-              {item.answer ? <p>{item.answer}</p> : <Draft>Answer missing (TODO in site.md)</Draft>}
+              {item.answer ? <Blocks tokens={item.answer} /> : <Draft>Answer missing (TODO in site.md)</Draft>}
             </div>
           </details>
         ))}
