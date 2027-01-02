@@ -4,7 +4,7 @@ import "./Marquee.css";
 // An auto-scrolling row of tool logos (like the old site's ticker): moves left,
 // slows to half speed on hover, fades at both edges. The Pause button (WCAG 2.2.2)
 // stops it; with reduced motion it doesn't move at all and just shows the logos.
-const SPEED = 40; // pixels per second
+const SPEED = 20; // pixels per second, as on the old site
 
 export default function Marquee({ items }) {
   const trackRef = useRef(null);
