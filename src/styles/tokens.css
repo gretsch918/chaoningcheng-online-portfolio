@@ -22,6 +22,7 @@
   --color-accent: #1d5c63;       /* teal: links, buttons, focus (6.9:1) */
   --color-on-accent: #f6f3ee;    /* text on teal (6.9:1) */
   --color-highlight: #d9894a;    /* apricot: decoration only, never text */
+  --color-link: #004cff;         /* blue text links, as on the old site (5.7:1) */
   --color-logo-plate: transparent; /* behind tool logos (made light in dark mode) */
   --color-button-light: #ffffff;  /* white CTA: same in light and dark mode */
   --color-on-button-light: #1d5c63; /* teal text on white (7.4:1) */

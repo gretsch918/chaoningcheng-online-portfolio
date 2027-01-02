@@ -268,59 +268,22 @@
   vertical-align: top;
 }
 
-/* ---- Next case study --------------------------------------------------- */
+/* ---- Next case study: a plain blue text link, as on the old site ----- */
 
 .cs-next {
-  margin-top: var(--section-gap);
+  margin-top: var(--space-16);
 }
 
 .cs-next__link {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-6);
-  padding-block: var(--space-8);
-  border-block: 1px solid var(--color-ink);
-  color: var(--color-ink);
+  display: inline-block;
+  padding-block: var(--space-3);   /* 48px+ tall target */
+  color: var(--color-link);
+  font-size: var(--text-body-l);
+  line-height: var(--leading-body);
   text-decoration: none;
+  text-underline-offset: 0.25em;
 }
 
-.cs-next__label {
-  font-family: var(--font-serif);
-  font-size: var(--text-headline-m);
-  line-height: var(--leading-snug);
+.cs-next__link:hover {
   text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.3em;
-  transition: text-decoration-color var(--duration-medium) var(--ease-standard);
-}
-
-.cs-next__label::before {
-  content: "Next";
-  display: block;
-  margin-bottom: var(--space-2);
-  color: var(--color-graphite);
-  font-family: var(--font-sans);
-  font-size: var(--text-label);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.cs-next__link--back .cs-next__label::before {
-  content: none;
-}
-
-.cs-next__link:hover .cs-next__label {
-  text-decoration-color: var(--color-highlight);
-}
-
-.cs-next__arrow {
-  color: var(--color-accent);
-  font-size: var(--text-headline-m);
-  transition: transform var(--duration-medium) var(--ease-standard);
-}
-
-.cs-next__link:hover .cs-next__arrow {
-  transform: translateX(var(--space-2));
 }

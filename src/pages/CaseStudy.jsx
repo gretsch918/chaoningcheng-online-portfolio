@@ -100,14 +100,12 @@ export default function CaseStudy() {
       <nav className="cs-next container container--content" aria-label={study.next ? "Next case study" : "More work"}>
         {study.next ? (
           <Link to={study.next.href} className="cs-next__link">
-            <span className="cs-next__label">{study.next.label.replace(/^Next:\s*/, "")}</span>
-            <span className="cs-next__arrow" aria-hidden="true">→</span>
+            {study.next.label} <span aria-hidden="true">→</span>
           </Link>
         ) : (
           // No `next:` in this case study's frontmatter: send people back to the index.
-          <Link to="/#case-study" className="cs-next__link cs-next__link--back">
-            <span className="cs-next__label">Back to all work</span>
-            <span className="cs-next__arrow" aria-hidden="true">→</span>
+          <Link to="/#case-study" className="cs-next__link">
+            <span aria-hidden="true">←</span> Back to all work
           </Link>
         )}
       </nav>
