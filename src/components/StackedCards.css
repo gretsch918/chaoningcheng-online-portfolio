@@ -19,7 +19,7 @@
   overflow: hidden;
   border-radius: 32px;
   background: var(--card-bg);
-  color: #1f1d1b;               /* dark text on the pastel card in both modes */
+  color: #000000;               /* dark text on the pastel card in both modes */
   transform: scale(var(--stack-scale));
   transform-origin: top center;
   transition: transform 300ms cubic-bezier(0.44, 0, 0.56, 1);
@@ -47,7 +47,7 @@
 }
 
 .stack__logo {
-  height: 2rem;
+  height: 1.5rem;
   width: auto;
 }
 
@@ -58,7 +58,7 @@
 
 .stack__summary {
   max-width: 48ch;
-  color: #4a4641;               /* 7:1+ on every card colour */
+  color: #3e3e3d;               /* 7:1+ on every card colour */
 }
 
 .stack__cta {
@@ -69,7 +69,7 @@
   margin-top: var(--space-2);
   padding-inline: var(--space-6);
   border-radius: var(--radius-control);
-  background: #1f1d1b;
+  background: #000000;
   color: #ffffff;
   font-size: var(--text-label);
   font-weight: 600;
@@ -82,13 +82,13 @@
 }
 
 .stack__cta:focus-visible {
-  outline: 2px solid #1f1d1b;
+  outline: 2px solid #000000;
   outline-offset: var(--focus-offset);
 }
 
 .stack__status {
   margin-top: var(--space-2);
-  color: #4a4641;
+  color: #3e3e3d;
   font-size: var(--text-label);
   font-weight: 500;
 }
@@ -124,8 +124,9 @@
 }
 
 /* Dark mode: keep the pastel cards but soften them so they don't glare. */
-@media (prefers-color-scheme: dark) {
-  .stack__surface {
+/* (dark mode is switched off for now; see tokens.css) */
+@supports (--dark-mode: off) {
+  :root[data-theme="dark"] .stack__surface {
     background: color-mix(in srgb, var(--card-bg) 88%, #161514);
   }
 }

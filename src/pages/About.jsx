@@ -54,22 +54,21 @@ export default function About() {
         </div>
       </section>
 
-      <section className="about-offline container" aria-labelledby="about-offline-title">
-        <div className="about-offline__text">
-          <h2 id="about-offline-title" className="section-title">{about.offline.title}</h2>
-          <div className="about-offline__passage">
-            <Blocks tokens={about.offline.body} />
-          </div>
-          {about.offline.signature && (
-            <p className="about-offline__signature">— {about.offline.signature}</p>
-          )}
+      {about.life_photos?.length > 0 && (
+        <div className="about-collage">
+          {about.life_photos.map((photo) => (
+            <Image key={photo.src} src={photo.src} alt={photo.alt} />
+          ))}
         </div>
-        {about.life_photos?.length > 0 && (
-          <div className="about-offline__photos">
-            {about.life_photos.map((photo) => (
-              <Image key={photo.src} src={photo.src} alt={photo.alt} />
-            ))}
-          </div>
+      )}
+
+      <section className="about-offline container" aria-labelledby="about-offline-title">
+        <h2 id="about-offline-title" className="visually-hidden">{about.offline.title}</h2>
+        <div className="about-offline__passage">
+          <Blocks tokens={about.offline.body} />
+        </div>
+        {about.offline.signature && (
+          <p className="about-offline__signature">{about.offline.signature}</p>
         )}
 
         <ul className="about-now">
@@ -80,10 +79,9 @@ export default function About() {
                   <Image src={item.image.src} alt={item.image.alt} />
                 </div>
               )}
-              <div>
-                <h3 className="about-now__label">{item.label}</h3>
-                <p className="about-now__text">{item.text}</p>
-              </div>
+              <h3 className="about-now__label">{item.label}</h3>
+              <p className="about-now__title">{item.title}</p>
+              {item.author && <p className="about-now__author">{item.author}</p>}
             </li>
           ))}
         </ul>

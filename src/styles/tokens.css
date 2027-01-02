@@ -14,11 +14,11 @@
   --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* ---- Colour: light ------------------------------------------------ */
-  --color-paper: #f6f3ee;        /* page background */
-  --color-paper-sunk: #ece7df;   /* image placeholders, subtle fills */
-  --color-ink: #1f1d1b;          /* body text, headings (15:1 on paper) */
-  --color-graphite: #5e5a55;     /* secondary text (6.2:1) */
-  --color-rule: #d9d3c9;         /* hairlines, decorative only */
+  --color-paper: #f9f8f5;        /* page background (same as the old Framer site) */
+  --color-paper-sunk: #eeece6;   /* image placeholders, subtle fills */
+  --color-ink: #000000;          /* body text, headings (20:1 on paper) */
+  --color-graphite: #3e3e3d;     /* secondary text, like the old site's 75% black (10.6:1) */
+  --color-rule: #dedbd3;         /* hairlines, decorative only */
   --color-accent: #1d5c63;       /* teal: links, buttons, focus (6.9:1) */
   --color-on-accent: #f6f3ee;    /* text on teal (6.9:1) */
   --color-highlight: #d9894a;    /* apricot: decoration only, never text */
@@ -77,12 +77,16 @@
   --duration-short: 150ms;
   --duration-medium: 250ms;
 
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-/* ---- Colour: dark ---------------------------------------------------- */
-@media (prefers-color-scheme: dark) {
-  :root {
+/* ---- Colour: dark ----------------------------------------------------
+   Switched off for now: the site is light only. The dark palette is kept
+   here; to bring it back, put these rules inside
+   @media (prefers-color-scheme: dark) { :root { … } } again and set
+   color-scheme to "light dark" above and in index.html. */
+@supports (--dark-mode: off) {
+  :root[data-theme="dark"] {
     --color-paper: #161514;
     --color-paper-sunk: #211f1d;
     --color-ink: #ece8e1;        /* 14.9:1 */

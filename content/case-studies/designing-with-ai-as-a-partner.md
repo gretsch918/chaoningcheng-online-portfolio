@@ -12,6 +12,8 @@ card_summary: >-
   organize information, and validate early design decisions.
 card_image: /images/cards/ai-partner.png
 card_image_alt: Using AI in my design workflow
+card_logo: /images/nexis/nexis-ai-logo.svg
+card_logo_alt: Nexis+ AI
 card_cta: View AI Adoption
 confidential: true
 next:

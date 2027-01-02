@@ -12,9 +12,9 @@ life_photos:
     alt: "TODO: describe this photo (old alt: Photos of Cheng's life)"
 ---
 
-# Product Designer at LexisNexis
+# Product Designer at Elsevier
 
-<!-- TODO: update title/employer. Old site also listed "Since: September, 2021" — conflicts with the Aug 2022 Experience date. -->
+<!-- TODO: add your start date at Elsevier under "Since" (the old site said September 2021, which conflicts with the Aug 2022 Experience date). -->
 
 Location: London, UK
 Since: TODO

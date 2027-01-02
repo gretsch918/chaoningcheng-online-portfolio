@@ -12,6 +12,8 @@ card_summary: >-
   pivots, shifting requirements, and evolving AI product direction.
 card_image: /images/cards/constant-change.png
 card_image_alt: Nexis+ AI interface showing a company profile next to an AI chat
+card_logo: /images/nexis/nexis-ai-logo.svg
+card_logo_alt: Nexis+ AI
 card_cta: View Design Process
 hero_image: /images/nexis/profile-complete.jpg
 hero_image_alt: Nexis+ AI company profile displayed alongside the AI chat

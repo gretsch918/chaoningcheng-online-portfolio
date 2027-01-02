@@ -168,6 +168,8 @@ main:focus {
 /* White button (main "Get in touch" CTAs). The teal border keeps its
    edge visible on the light paper background. */
 .button--light {
+  min-height: 56px;
+  padding-inline: var(--space-8);
   border-color: var(--color-on-button-light);
   background: var(--color-button-light);
   color: var(--color-on-button-light);

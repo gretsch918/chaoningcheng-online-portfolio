@@ -91,70 +91,101 @@
   }
 }
 
-/* ---- Offline ---------------------------------------------------------- */
+/* ---- Photo collage: edge to edge on desktop --------------------------- */
+
+.about-collage {
+  display: grid;
+  margin-top: var(--section-gap);
+}
+
+.about-collage .image {
+  border-radius: 0;
+}
+
+@media (min-width: 50rem) {
+  .about-collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- Offline: centred quote, then what I'm listening to and reading ---- */
 
 .about-offline {
-  display: grid;
-  gap: var(--space-8) var(--space-16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding-top: var(--section-gap);
+  text-align: center;
 }
 
 .about-offline__passage {
-  max-width: 32ch;
-  font-family: var(--font-serif);
-  font-size: var(--text-title-l);
+  max-width: 46rem;
+  color: var(--color-graphite);
+  font-size: var(--text-headline-m);
   line-height: var(--leading-snug);
+  text-wrap: balance;
 }
 
 .about-offline__signature {
-  margin-top: var(--space-4);
+  margin-top: var(--space-6);
   color: var(--color-graphite);
-}
-
-.about-offline__photos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+  font-family: var(--font-serif);
+  font-style: italic;
 }
 
 .about-now {
   display: grid;
-  gap: var(--space-6) var(--space-8);
-  margin: 0;
-  padding: var(--space-6) 0 0;
-  border-top: 1px solid var(--color-rule);
+  gap: var(--space-16) var(--space-8);
+  width: 100%;
+  margin: var(--space-16) 0 0;
+  padding: 0;
   list-style: none;
 }
 
 .about-now__item {
-  display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr);
-  gap: var(--space-4);
+  display: flex;
+  flex-direction: column;
   align-items: center;
+}
+
+.about-now__image {
+  height: 12.5rem;
+  margin-bottom: var(--space-6);
+}
+
+.about-now__image .image {
+  height: 100%;
+  width: auto;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+.about-now__image img {
+  height: 100%;
+  width: auto;
 }
 
 .about-now__label {
   color: var(--color-graphite);
   font-family: var(--font-sans);
-  font-size: var(--text-label);
+  font-size: var(--text-body-m);
+  font-weight: 400;
+}
+
+.about-now__title {
+  margin-top: var(--space-8);
+  font-size: var(--text-title-l);
+  line-height: var(--leading-snug);
   font-weight: 500;
 }
 
-.about-now__text {
-  margin-top: var(--space-1);
-  font-family: var(--font-serif);
-  font-size: var(--text-title-m);
-  line-height: var(--leading-snug);
+.about-now__author {
+  margin-top: var(--space-4);
+  color: var(--color-graphite);
+  font-size: var(--text-body-l);
 }
 
 @media (min-width: 50rem) {
-  .about-offline {
-    /* Photos get a little more room than the text. */
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
-  }
   .about-now {
-    grid-column: 1 / -1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

@@ -12,6 +12,8 @@ card_summary: >-
   usable interactions around LLM outputs, latency, prompts, and explainability.
 card_image: /images/cards/human-ai.png
 card_image_alt: AI UX design screens from Nexis+ AI
+card_logo: /images/nexis/nexis-ai-logo.svg
+card_logo_alt: Nexis+ AI
 card_cta: View AI-UX Design
 confidential: true
 next:

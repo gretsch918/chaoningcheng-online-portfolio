@@ -49,7 +49,6 @@ Links: LinkedIn, email address
 | Tool | Logo file |
 |---|---|
 | Microsoft 365 | /images/tools/microsoft-365.png |
-| Axure | /images/tools/axure.svg |
 | Miro | /images/tools/miro.png |
 | TODO: name this tool | /images/tools/tool-unknown-1.png |
 | TODO: name this tool | /images/tools/tool-unknown-2.png |

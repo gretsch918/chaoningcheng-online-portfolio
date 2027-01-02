@@ -260,9 +260,14 @@ export function structureAbout({ data, tokens }) {
     const lines = para?.text.split("\n") ?? [];
     const imageLine = lines.find((line) => line.startsWith("Image:"));
     const image = imageLine?.match(/^Image:\s*(\S+)(?:\s*\(alt:\s*(.*)\))?/);
+    const text = lines.filter((line) => line !== imageLine).join(" ").trim();
+    // "Title, by Author" or "Title by Author": split at the last " by ".
+    const split = text.match(/^(.*?),?\s+by\s+([^,]+)$/);
     return {
       label,
-      text: lines.filter((line) => line !== imageLine).join(" ").trim(),
+      text,
+      title: split ? split[1] : text,
+      author: split ? split[2] : null,
       image: image ? { src: image[1], alt: image[2] ?? "" } : null,
     };
   });
