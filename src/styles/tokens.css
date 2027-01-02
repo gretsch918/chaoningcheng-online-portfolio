@@ -26,7 +26,7 @@
   --color-button-light: #ffffff;  /* white CTA: same in light and dark mode */
   --color-on-button-light: #1d5c63; /* teal text on white (7.4:1) */
   --color-ambient-warm: rgb(250 229 209); /* moving background shapes */
-  --color-ambient-cool: #ffffff;
+  --color-ambient-cool: #fcefe2; /* light peach: pure white vanishes on the paper */
 
   /* ---- Type scale (M3-inspired; Lustria is 400 only, so hierarchy
           comes from size, spacing and colour — never faux-bold) ----- */

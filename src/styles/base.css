@@ -184,6 +184,12 @@ main:focus {
   color: #ffffff;              /* 21:1 */
 }
 
+/* "Get in Touch" buttons: bold label. */
+.button--dark,
+.button--light {
+  font-weight: 700;
+}
+
 /* Small peach dot before the label, as on the old site. */
 .button__dot {
   width: 0.5rem;

@@ -30,13 +30,12 @@ function Intro() {
 }
 
 function Tools() {
-  const named = content.site.tools.filter((tool) => !isTodo(tool.name));
-  const unnamed = content.site.tools.length - named.length;
+  // Logos without a name yet still show; screen readers skip them (empty alt).
+  const tools = content.site.tools.map((tool) => ({ ...tool, name: isTodo(tool.name) ? "" : tool.name }));
   return (
     <section className="tools container" aria-labelledby="tools-title">
       <h2 id="tools-title" className="tools__title">I am familiar with</h2>
-      <Marquee items={named} />
-      {unnamed > 0 && <Draft>{unnamed} unnamed tools hidden (TODO in site.md)</Draft>}
+      <Marquee items={tools} />
     </section>
   );
 }
