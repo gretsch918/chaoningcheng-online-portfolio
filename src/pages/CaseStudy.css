@@ -2,19 +2,8 @@
 
 .cs-prose {
   display: grid;
-  grid-template-columns:
-    [wide-start text-start] minmax(0, 44rem)
-    [text-end] minmax(0, 1fr)
-    [wide-end];
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
-}
-
-.cs-prose > * {
-  grid-column: text;
-}
-
-.cs-prose > :is(.md-figure, .md-figure-group, .md-gallery, .md-lessons, .stepper, .cs-hero, .md-table) {
-  grid-column: wide;
 }
 
 .cs-prose > p,
@@ -42,7 +31,6 @@
 
 /* Section headings read like chapter openings: a rule, then the title. */
 .cs-prose > .md-h2 {
-  grid-column: wide;
   margin-top: var(--space-24);
   padding-top: var(--space-6);
   border-top: 1px solid var(--color-ink);
@@ -80,22 +68,23 @@
   padding-top: var(--space-8);
 }
 
+/* "← Back": the arrow is part of the link text, so the underline runs
+   unbroken under both. */
 .cs-head__back a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--target-min);
+  display: inline-block;
+  padding-block: 14px;          /* 48px tall target */
   color: var(--color-graphite);
   font-size: var(--text-label);
   font-weight: 500;
+  line-height: 20px;
+  text-underline-offset: 0.3em;
 }
 
-.cs-head__back a::before {
-  content: "←";
-  margin-right: var(--space-2);
+.cs-head__back a:hover {
+  color: var(--color-ink);
 }
 
 .cs-head__title {
-  max-width: 20ch;
   margin-block: var(--space-4) var(--space-8);
   font-size: var(--text-display);
 }
@@ -334,9 +323,4 @@
 
 .cs-next__link:hover .cs-next__arrow {
   transform: translateX(var(--space-2));
-}
-
-/* A single figure runs wider than the text, but not edge to edge. */
-.cs-prose > .md-figure {
-  max-width: 60rem;
 }

@@ -11,7 +11,7 @@ export default function NotFound() {
     .filter((s) => s?.route && s.status !== "coming-soon");
 
   return (
-    <div className="not-found container">
+    <div className="not-found container container--content">
       <h1 className="not-found__title">This page isn’t here</h1>
       <p className="not-found__text">
         The link may be old, or the page may have moved. These are the case studies on the site:

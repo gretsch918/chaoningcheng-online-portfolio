@@ -185,7 +185,6 @@
 }
 
 .faq__answer {
-  max-width: var(--measure);
   padding-bottom: var(--space-6);
   color: var(--color-graphite);
   font-size: var(--text-body-l);

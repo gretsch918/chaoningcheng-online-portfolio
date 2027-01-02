@@ -95,6 +95,11 @@ main:focus {
   padding-inline: var(--gutter);
 }
 
+/* The body of every page: one width for text, images and cards alike. */
+.container--content {
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;

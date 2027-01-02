@@ -82,9 +82,9 @@ export default function CaseStudy() {
 
   return (
     <article className="cs">
-      <header className="cs-head container">
+      <header className="cs-head container container--content">
         <p className="cs-head__back">
-          <Link to="/#case-study">Work</Link>
+          <Link to="/#case-study"><span aria-hidden="true">←</span> Back<span className="visually-hidden"> to all work</span></Link>
         </p>
         <h1 className="cs-head__title">{study.title}</h1>
         <div className="cs-head__intro cs-prose">
@@ -93,11 +93,11 @@ export default function CaseStudy() {
         {!heroInIntro && <Hero study={study} />}
       </header>
 
-      <div className="cs-body cs-prose container">
+      <div className="cs-body cs-prose container container--content">
         <Blocks tokens={main} renderGallery={renderGallery} renderHero={renderHero} />
       </div>
 
-      <nav className="cs-next container" aria-label={study.next ? "Next case study" : "More work"}>
+      <nav className="cs-next container container--content" aria-label={study.next ? "Next case study" : "More work"}>
         {study.next ? (
           <Link to={study.next.href} className="cs-next__link">
             <span className="cs-next__label">{study.next.label.replace(/^Next:\s*/, "")}</span>

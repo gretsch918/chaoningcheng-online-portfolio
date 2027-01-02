@@ -27,12 +27,12 @@ export default function About() {
 
   return (
     <div className="about">
-      <header className="about-head container">
+      <header className="about-head container container--content">
         <h1 className="about-head__title">{about.heading}</h1>
         <Facts facts={about.facts} />
       </header>
 
-      <section className="about-intro container" aria-labelledby="about-intro-title">
+      <section className="about-intro container container--content" aria-labelledby="about-intro-title">
         <div className="about-intro__photos">
           {mainPhoto && (
             <div className="about-intro__photo about-intro__photo--main">
@@ -62,7 +62,7 @@ export default function About() {
         </div>
       )}
 
-      <section className="about-offline container" aria-labelledby="about-offline-title">
+      <section className="about-offline container container--content" aria-labelledby="about-offline-title">
         <h2 id="about-offline-title" className="visually-hidden">{about.offline.title}</h2>
         <div className="about-offline__passage">
           <Blocks tokens={about.offline.body} />

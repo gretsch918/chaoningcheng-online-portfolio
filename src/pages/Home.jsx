@@ -12,7 +12,7 @@ function Intro() {
   const { home, site } = content;
   return (
     <section className="intro" aria-labelledby="intro-title">
-      <div className="intro__inner container">
+      <div className="intro__inner container container--content">
         <div className="intro__portrait">
           <Image src={home.profile_image} alt={home.profile_image_alt} ratio="1 / 1" fit="cover" eager />
         </div>
@@ -33,7 +33,7 @@ function Tools() {
   // Logos without a name yet still show; screen readers skip them (empty alt).
   const tools = content.site.tools.map((tool) => ({ ...tool, name: isTodo(tool.name) ? "" : tool.name }));
   return (
-    <section className="tools container" aria-labelledby="tools-title">
+    <section className="tools container container--content" aria-labelledby="tools-title">
       <h2 id="tools-title" className="tools__title">I am familiar with</h2>
       <Marquee items={tools} />
     </section>
@@ -44,7 +44,7 @@ function WorkIndex() {
   const { home, caseStudies } = content;
   const studies = home.workOrder.map((slug) => caseStudies[slug]).filter(Boolean);
   return (
-    <section id="case-study" className="work container" aria-labelledby="work-title">
+    <section id="case-study" className="work container container--content" aria-labelledby="work-title">
       <h2 id="work-title" className="section-title">Work</h2>
       <StackedCards studies={studies} />
     </section>
@@ -53,7 +53,7 @@ function WorkIndex() {
 
 function Experience() {
   return (
-    <section id="experience" className="experience container" aria-labelledby="experience-title">
+    <section id="experience" className="experience container container--content" aria-labelledby="experience-title">
       <h2 id="experience-title" className="section-title">Experience</h2>
       <ol className="experience__list">
         {content.site.experience.map((job) => (
@@ -76,7 +76,7 @@ function Faq() {
   const items = visibleFaq(content.site);
   if (items.length === 0) return null;
   return (
-    <section id="faq" className="faq container" aria-labelledby="faq-title">
+    <section id="faq" className="faq container container--content" aria-labelledby="faq-title">
       <h2 id="faq-title" className="section-title">{content.home.faqHeading}</h2>
       <div className="faq__list">
         {items.map((item) => (

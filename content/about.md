@@ -14,10 +14,8 @@ life_photos:
 
 # Product Designer at Elsevier
 
-<!-- TODO: add your start date at Elsevier under "Since" (the old site said September 2021, which conflicts with the Aug 2022 Experience date). -->
-
 Location: London, UK
-Since: TODO
+Since: September 2021
 
 ## Hi, I'm Cheng
 

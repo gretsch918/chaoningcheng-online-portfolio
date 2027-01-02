@@ -5,7 +5,6 @@
 }
 
 .about-head__title {
-  max-width: 18ch;
   font-size: var(--text-display);
 }
 
@@ -71,7 +70,6 @@
 }
 
 .about-prose {
-  max-width: var(--measure);
   margin-bottom: var(--space-8);
   font-size: var(--text-body-l);
 }
