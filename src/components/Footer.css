@@ -24,8 +24,7 @@
 .site-footer__pitch {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
 }
 
 .site-footer__heading {
