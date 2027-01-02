@@ -1,0 +1,65 @@
+/* A white circle like the CV pill: 48px (the site's minimum target size),
+   a 24px arrow, a soft shadow so it reads over cards, photos and the dark footer. */
+.back-to-top {
+  position: fixed;
+  right: max(var(--space-4), env(safe-area-inset-right));
+  bottom: max(var(--space-6), env(safe-area-inset-bottom));
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  padding: 0;
+  border: 1px solid var(--color-rule);
+  border-radius: 50%;
+  background: var(--color-button-light);
+  color: #000000;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+  cursor: pointer;
+  /* hidden until you scroll down */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--space-2));
+  transition:
+    opacity var(--duration-medium) var(--ease-standard),
+    transform var(--duration-medium) var(--ease-standard),
+    visibility 0s linear var(--duration-medium),
+    background-color var(--duration-short) var(--ease-standard);
+}
+
+.back-to-top[data-shown] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--duration-medium) var(--ease-standard),
+    transform var(--duration-medium) var(--ease-standard),
+    visibility 0s,
+    background-color var(--duration-short) var(--ease-standard);
+}
+
+.back-to-top:hover {
+  background: #f1f0ec;
+}
+
+.back-to-top:active {
+  background: #e6e4de;
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: var(--focus-offset);
+}
+
+@media (min-width: 50rem) {
+  .back-to-top {
+    right: var(--space-8);
+    bottom: var(--space-8);
+  }
+}
+
+@media print {
+  .back-to-top {
+    display: none;
+  }
+}

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
+import BackToTop from "./BackToTop.jsx";
 
 // Scroll to the top on a new page, or to the section named in the URL hash (/#faq).
 function useScrollOnNavigate() {
@@ -23,6 +24,7 @@ export default function Layout({ children }) {
       <Header />
       <main id="main" tabIndex={-1}>{children}</main>
       <Footer />
+      <BackToTop />
     </>
   );
 }
