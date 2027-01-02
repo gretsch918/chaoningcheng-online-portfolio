@@ -1,0 +1,138 @@
+.stack {
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack__card {
+  --stack-scale: 1;
+}
+
+.stack__surface {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-6);
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--card-bg);
+  color: #1f1d1b;               /* dark text on the pastel card in both modes */
+  transform: scale(var(--stack-scale));
+  transform-origin: top center;
+  transition: transform 300ms cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+/* The soft coloured glow in the top-right corner. */
+.stack__glow {
+  position: absolute;
+  z-index: -1;
+  top: -70px;
+  right: -177px;
+  width: 652px;
+  height: 652px;
+  border-radius: 50%;
+  background: var(--card-glow);
+  opacity: 0.2;
+  filter: blur(75px);
+}
+
+.stack__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.stack__logo {
+  height: 2rem;
+  width: auto;
+}
+
+.stack__title {
+  font-size: var(--text-headline-m);
+  line-height: var(--leading-snug);
+}
+
+.stack__summary {
+  max-width: 48ch;
+  color: #4a4641;               /* 7:1+ on every card colour */
+}
+
+.stack__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: var(--target-min);
+  margin-top: var(--space-2);
+  padding-inline: var(--space-6);
+  border-radius: var(--radius-control);
+  background: #1f1d1b;
+  color: #ffffff;
+  font-size: var(--text-label);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duration-short) var(--ease-standard);
+}
+
+.stack__cta:hover {
+  background: #3a3632;
+}
+
+.stack__cta:focus-visible {
+  outline: 2px solid #1f1d1b;
+  outline-offset: var(--focus-offset);
+}
+
+.stack__status {
+  margin-top: var(--space-2);
+  color: #4a4641;
+  font-size: var(--text-label);
+  font-weight: 500;
+}
+
+.stack__image .image {
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(31 29 27 / 0.12);
+}
+
+@media (min-width: 50rem) {
+  .stack__surface {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-12);
+    min-height: 31.25rem;       /* 500px, as on the old site */
+    padding: 60px 40px 60px 60px;
+  }
+  .stack__title {
+    font-size: var(--text-headline-l);
+  }
+}
+
+/* Stacking only where there's room for it: wide and tall enough windows. */
+@media (min-width: 50rem) and (min-height: 44rem) {
+  .stack__card {
+    position: sticky;
+    top: calc(100px + var(--card-index) * 35px);
+  }
+  /* space to scroll past the last card before the next section */
+  .stack {
+    padding-bottom: var(--space-16);
+  }
+}
+
+/* Dark mode: keep the pastel cards but soften them so they don't glare. */
+@media (prefers-color-scheme: dark) {
+  .stack__surface {
+    background: color-mix(in srgb, var(--card-bg) 88%, #161514);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack__surface {
+    transform: none;
+    transition: none;
+  }
+}

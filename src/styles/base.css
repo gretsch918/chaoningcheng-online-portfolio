@@ -173,6 +173,16 @@ main:focus {
   color: var(--color-on-button-light);
 }
 
+/* Small peach dot before the label, as on the old site. */
+.button__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-highlight);
+  flex: none;
+}
+
 .button--quiet {
   background: transparent;
   color: var(--color-accent);

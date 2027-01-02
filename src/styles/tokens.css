@@ -25,6 +25,8 @@
   --color-logo-plate: transparent; /* behind tool logos (made light in dark mode) */
   --color-button-light: #ffffff;  /* white CTA: same in light and dark mode */
   --color-on-button-light: #1d5c63; /* teal text on white (7.4:1) */
+  --color-ambient-warm: rgb(250 229 209); /* moving background shapes */
+  --color-ambient-cool: #ffffff;
 
   /* ---- Type scale (M3-inspired; Lustria is 400 only, so hierarchy
           comes from size, spacing and colour — never faux-bold) ----- */
@@ -90,6 +92,8 @@
     --color-on-accent: #161514;
     --color-highlight: #e8a46b;
     --color-logo-plate: #f6f3ee;  /* most logos are dark-on-transparent */
+    --color-ambient-warm: #5a4636;
+    --color-ambient-cool: #26302f;
   }
 }
 

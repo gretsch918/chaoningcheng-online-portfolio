@@ -1,51 +1,42 @@
-import { Link } from "react-router";
-import content, { isTodo, mailto, SHOW_DRAFTS, visibleFaq } from "../lib/content.js";
+import content, { isTodo, mailto, visibleFaq } from "../lib/content.js";
 import usePageMeta from "../lib/usePageMeta.js";
 import Blocks from "../components/Markdown.jsx";
 import Image from "../components/Image.jsx";
 import Draft from "../components/Draft.jsx";
+import Marquee from "../components/Marquee.jsx";
+import StackedCards from "../components/StackedCards.jsx";
+import Ambient from "../components/Ambient.jsx";
 import "./Home.css";
 
 function Intro() {
   const { home, site } = content;
   return (
-    <section className="intro container" aria-labelledby="intro-title">
-      <div className="intro__text">
+    <section className="intro" aria-labelledby="intro-title">
+      <div className="intro__inner container">
+        <div className="intro__portrait">
+          <Image src={home.profile_image} alt={home.profile_image_alt} ratio="1 / 1" fit="cover" eager />
+        </div>
         <h1 id="intro-title" className="intro__title">{home.heading}</h1>
         <div className="intro__body">
           <Blocks tokens={home.intro} />
         </div>
-        <a className="button button--light" href={mailto(site)}>{home.button}</a>
-      </div>
-      <div className="intro__portrait">
-        <Image src={home.profile_image} alt={home.profile_image_alt} ratio="1 / 1" fit="cover" eager />
+        <a className="button button--light" href={mailto(site)}>
+          <span className="button__dot" aria-hidden="true" />
+          {home.button}
+        </a>
       </div>
     </section>
   );
 }
 
 function Tools() {
-  // Unnamed tools only show (as a marker) while developing.
-  const tools = content.site.tools.filter((tool) => !isTodo(tool.name) || SHOW_DRAFTS);
+  const named = content.site.tools.filter((tool) => !isTodo(tool.name));
+  const unnamed = content.site.tools.length - named.length;
   return (
     <section className="tools container" aria-labelledby="tools-title">
       <h2 id="tools-title" className="tools__title">I am familiar with</h2>
-      <ul className="tools__list">
-        {tools.map((tool) =>
-          isTodo(tool.name) ? (
-            <li key={tool.logo} className="tools__item">
-              <Draft>Unnamed tool ({tool.logo.split("/").pop()})</Draft>
-            </li>
-          ) : (
-            <li key={tool.logo} className="tools__item">
-              <span className="tools__logo">
-                <Image src={tool.logo} alt="" />
-              </span>
-              {tool.name}
-            </li>
-          ),
-        )}
-      </ul>
+      <Marquee items={named} />
+      {unnamed > 0 && <Draft>{unnamed} unnamed tools hidden (TODO in site.md)</Draft>}
     </section>
   );
 }
@@ -53,42 +44,10 @@ function Tools() {
 function WorkIndex() {
   const { home, caseStudies } = content;
   const studies = home.workOrder.map((slug) => caseStudies[slug]).filter(Boolean);
-
   return (
     <section id="case-study" className="work container" aria-labelledby="work-title">
       <h2 id="work-title" className="section-title">Work</h2>
-      <ol className="work__list">
-        {studies.map((study, i) => {
-          const live = study.route && study.status !== "coming-soon";
-          return (
-            <li key={study.slug} className={`work__row${live ? "" : " work__row--soon"}`}>
-              <span className="work__number" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div className="work__text">
-                <h3 className="work__title">
-                  {live ? <Link to={study.route}>{study.card_title}</Link> : study.card_title}
-                </h3>
-                {live && study.card_summary && (
-                  <p className="work__summary">{study.card_summary}</p>
-                )}
-                <p className="work__meta">
-                  {live ? (
-                    <span className="work__cta" aria-hidden="true">{study.card_cta} →</span>
-                  ) : (
-                    <span className="work__status">
-                      {[study.card_tag, "Coming soon"].filter(Boolean).join(" · ")}
-                    </span>
-                  )}
-                </p>
-              </div>
-              <div className="work__image">
-                <Image src={study.card_image} alt={study.card_image_alt} ratio="4 / 3" fit="cover" />
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+      <StackedCards studies={studies} />
     </section>
   );
 }
@@ -136,6 +95,7 @@ export default function Home() {
   usePageMeta(content.home.title, content.site.meta_description);
   return (
     <>
+      <Ambient />
       <Intro />
       <Tools />
       <WorkIndex />
